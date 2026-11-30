@@ -7,6 +7,7 @@ export const useCategoryStore = defineStore("category", {
       products: [],
       total: 0,
       loading: false,
+      total: 0,
       error: null,
     }
   ),

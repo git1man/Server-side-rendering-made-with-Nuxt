@@ -207,7 +207,11 @@
         </article>
       </div>
       <div>
-        <relatedProducts />
+        <RelatedProducts
+          v-if="product?.category"
+          :category="product.category"
+          :product-id="product.id"
+        />
       </div>
     </section>
   </div>
