@@ -2,8 +2,8 @@
   <div>
     <ul v-if="store.categories.length" class="grid grid-cols-2 gap-1 p-2">
       <li v-for="category in store.categories" :key="category.slug">
-        <NuxtLink
-          class="block rounded-md px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-blue-700"
+        <NuxtLink :to="`/category/${category.slug}`"
+          class="block rounded-md px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-blue-700 cursor-pointer"
           active-class="!text-blue-700 bg-gray-50"
         >
           {{ category.name }}

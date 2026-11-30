@@ -85,12 +85,13 @@
                 class="block py-2 px-3 text-w rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700"
                 ><span class="relative">
                   Cart
-
-                  <span
-                    class="absolute -top-2 -right-4 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-xs font-bold text-white"
-                  >
-                    {{ store.cartCountItmes }}
-                  </span>
+                  <ClientOnly>
+                    <span
+                      class="absolute -top-2 -right-4 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-xs font-bold text-white"
+                    >
+                      {{ store.cartCountItmes }}
+                    </span>
+                  </ClientOnly>
                 </span></NuxtLink
               >
             </li>

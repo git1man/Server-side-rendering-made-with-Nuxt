@@ -206,6 +206,9 @@
           <p class="mt-3 text-sm text-gray-700">{{ review.comment }}</p>
         </article>
       </div>
+      <div>
+        <relatedProducts />
+      </div>
     </section>
   </div>
 </template>
