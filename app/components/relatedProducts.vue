@@ -112,38 +112,46 @@
 <script setup>
 const props = defineProps({
   category: { type: String, required: true },
-  productId: { type: [Number, String], default: null },
+  productId: { type: Number, default: null },
 });
-const store = useCategoryStore();
-const { total } = storeToRefs(store);
-const limit = 6;
-const page = ref(0);
-const cartStore = useProductStore();
 
-const hasPrev = computed(() => page.value > 0);
-const hasNext = computed(() => (page.value + 1) * limit < total.value);
+const store = useCategoryStore();
+const cartStore = useProductStore();
+const limit = 6; // cards per page
+const page = ref(0); // zero-based
 const isMounted = ref(false);
+
+// fetch every product in the category once (DummyJSON returns all when limit=0)
 const { data: related, pending } = await useAsyncData(
-  () => `related-${props.category}-${page.value}`,
-  async () =>
-    (await store.fetchCatagoury(props.category, limit, page.value * limit)) ??
-    [],
+  () => `related-${props.category}`,
+  async () => (await store.fetchCatagoury(props.category, 0, 0)) ?? [],
   {
-    watch: [page, () => props.category],
+    watch: [() => props.category],
   },
 );
-const items = computed(() =>
+
+// all related products, without the one currently being viewed
+const filtered = computed(() =>
   (related.value ?? []).filter((p) => p.id !== Number(props.productId)),
 );
 
+const totalPages = computed(() => Math.ceil(filtered.value.length / limit));
+
+// the 6 products shown on the current page
+const items = computed(() =>
+  filtered.value.slice(page.value * limit, (page.value + 1) * limit),
+);
+
+const hasPrev = computed(() => page.value > 0);
+const hasNext = computed(() => page.value + 1 < totalPages.value);
+
 function go(step) {
-  const next = page.value + step;
-  if (next < 0) return;
+  if (step < 0 && !hasPrev.value) return;
   if (step > 0 && !hasNext.value) return;
-  page.value = next;
+  page.value += step;
 }
 
-// start from the first slide when the viewed product or category changes
+// go back to the first page when the viewed product or category changes
 watch(
   () => [props.category, props.productId],
   () => {
