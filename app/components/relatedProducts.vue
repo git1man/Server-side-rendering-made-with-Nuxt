@@ -35,12 +35,28 @@
           class="group bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow duration-200"
         >
           <NuxtLink :to="`/product/${product.id}`">
-            <div class="aspect-square bg-gray-100 overflow-hidden">
-              <img
-                :src="product.thumbnail"
-                :alt="product.title"
-                class="w-full h-full object-cover transition-transform duration-200 group-hover:scale-105"
-              />
+            <div class="group/card">
+              <div
+                class="group/image aspect-square bg-gray-100 overflow-hidden relative"
+              >
+                <!-- Main image -->
+                <img
+                  :src="product.thumbnail"
+                  :alt="product.title"
+                  class="w-full h-full object-cover transition-all duration-200 group-hover/image:scale-105"
+                  :class="{
+                    'group-hover/image:opacity-0': product.images.length > 1,
+                  }"
+                />
+
+                <!-- Hover image -->
+                <img
+                  v-if="product.images.length > 1"
+                  :src="product.images[1]"
+                  :alt="product.title"
+                  class="absolute inset-0 w-full h-full object-cover opacity-0 transition-all duration-200 group-hover/image:opacity-100 group-hover/image:scale-105"
+                />
+              </div>
             </div>
           </NuxtLink>
 
